@@ -130,7 +130,8 @@
   .preview-box{width:64px;height:64px;flex:0 0 auto;color:var(--stimulus-ink);}
   .preview-box svg{width:100%;height:100%;}
   .preview-text{font-size:0.82rem;color:#20242B;line-height:1.45;}
-  .preview-text strong{display:block;color:#14161A;margin-bottom:2px;font-size:0.88rem;}
+  .preview-text .pv-title{display:block;color:#14161A;margin-bottom:2px;font-size:0.88rem;font-weight:700;}
+  .preview-text strong{color:#14161A;}
 
   .btn-primary{
     background:var(--accent);
@@ -162,7 +163,7 @@
   }
 
   /* ---------- Trial ---------- */
-  .trial-screen{flex:1; display:flex; flex-direction:column;}
+  .trial-screen{flex:1; flex-direction:column;}
   .trial-top{
     display:flex;
     justify-content:space-between;
@@ -203,6 +204,53 @@
     font-weight:700;
     fill:var(--stimulus-ink);
   }
+  .clock-time{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:5rem;font-weight:700;color:var(--stimulus-ink);
+    letter-spacing:0.02em;white-space:nowrap;
+  }
+  .clock-q{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .clock-hand{font-size:1.5rem;font-weight:700;color:#2B2F36;letter-spacing:0.02em;}
+  .clock-pair{display:flex;align-items:center;gap:28px;}
+  .clock-pair .clock-time{font-size:3.4rem;}
+  .clock-sep{font-size:1.2rem;font-weight:600;color:#2B2F36;}
+  .preview-box .clock-mini2{font-size:0.95rem;line-height:1.25;text-align:center;}
+  .preview-box .clock-time{font-size:1.25rem;display:flex;align-items:center;justify-content:center;height:100%;}
+  .brooks-step{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 16px;}
+  .brooks-count{font-size:0.9rem;color:#2B2F36;font-weight:600;letter-spacing:0.03em;}
+  .brooks-word{font-size:3.4rem;font-weight:700;color:var(--stimulus-ink);line-height:1.1;}
+  .brooks-start{font-size:2.2rem;font-weight:700;color:var(--stimulus-ink);line-height:1.2;}
+  .brooks-grid{display:grid;gap:6px;}
+  .brooks-cell{
+    width:72px;height:72px;border-radius:8px;cursor:pointer;
+    background:#E4E7EB;border:2px solid #4A505A;
+    transition:background .12s ease;
+  }
+  .brooks-cell:hover{background:#F3F4F1;}
+  .brooks-cell:disabled{cursor:default;}
+  .brooks-cell.picked-ok{background:var(--correct);}
+  .brooks-cell.picked-bad{background:var(--incorrect);}
+  .brooks-cell.target{box-shadow:inset 0 0 0 5px var(--correct);}
+  .preview-box .brooks-grid{gap:3px;width:100%;height:100%;align-content:center;justify-content:center;}
+  .preview-box .brooks-cell{width:16px;height:16px;border-width:1.5px;border-radius:3px;cursor:default;}
+  :root{ --asm-cell:26px; }
+  .asm-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;padding:12px;}
+  .asm-caption{font-size:0.9rem;color:#2B2F36;font-weight:600;letter-spacing:0.03em;text-align:center;}
+  .asm-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+  .asm-svg{width:calc(var(--asm-cell) * 5);height:calc(var(--asm-cell) * 5);overflow:visible;display:block;}
+  .asm-fill{fill:#E8E2D2;stroke:#E8E2D2;stroke-width:0.02;stroke-linejoin:round;}
+  .asm-edge{fill:none;stroke:#15171C;stroke-width:0.09;stroke-linecap:round;stroke-linejoin:round;}
+  .asm-choice{
+    position:relative;background:#8E96A1;border:2px solid #5C636E;border-radius:10px;
+    padding:8px;cursor:pointer;transition:background .12s ease;
+  }
+  .asm-choice:hover{background:#9CA3AD;}
+  .asm-choice:disabled{cursor:default;}
+  .asm-letter{position:absolute;top:5px;left:8px;font-weight:700;font-size:0.95rem;color:#20242B;}
+  .asm-choice.picked-ok{background:var(--correct);border-color:var(--correct);}
+  .asm-choice.picked-bad{background:var(--incorrect);border-color:var(--incorrect);}
+  .asm-choice.target{border-color:var(--correct);box-shadow:0 0 0 3px var(--correct);}
+  .preview-box .asm-svg{width:100%;height:100%;}
   .stim-pair{display:flex;align-items:center;gap:36px;}
   .stim-pair .stimulus-svg{width:150px;height:150px;}
   .stim-pair .stimulus-letter{font-size:82px;}
@@ -282,6 +330,17 @@
     .stimulus-svg{width:160px;height:160px;}
     .stimulus-letter{font-size:76px;}
     .stim-pair{gap:20px;}
+    .clock-time{font-size:3.6rem;}
+    .clock-hand{font-size:1.2rem;}
+    .clock-pair{gap:12px;}
+    .clock-pair .clock-time{font-size:1.9rem;}
+    .clock-sep{font-size:1rem;}
+    .brooks-word{font-size:2.6rem;}
+    .brooks-start{font-size:1.7rem;}
+    .brooks-cell{width:58px;height:58px;}
+    :root{ --asm-cell:12px; }
+    .asm-choice{padding:5px;}
+    .asm-row{gap:6px;}
   }
 </style>
 </head>
@@ -310,6 +369,32 @@
           <span class="seg-btn-title">Mode 3 — Comparaison</span>
           <span class="seg-btn-desc">Deux objets différents : même degré de rotation ?</span>
         </button>
+        <button class="seg-btn" data-mode="4">
+          <span class="seg-btn-title">Mode 4 — Horloge mentale</span>
+          <span class="seg-btn-desc">Imaginer le cadran à partir d'une heure écrite</span>
+        </button>
+        <button class="seg-btn" data-mode="5">
+          <span class="seg-btn-title">Mode 5 — Grille mentale</span>
+          <span class="seg-btn-desc">Suivre des déplacements de tête dans une grille invisible</span>
+        </button>
+        <button class="seg-btn" data-mode="6">
+          <span class="seg-btn-title">Mode 6 — Assemblage</span>
+          <span class="seg-btn-desc">Assembler des pièces de tête et choisir la figure</span>
+        </button>
+      </div>
+
+      <div id="variant-block" hidden>
+        <span class="field-label">Variante de l'horloge</span>
+        <div class="segmented" id="variant-select">
+          <button class="seg-btn" data-variant="cote">
+            <span class="seg-btn-title">Côté du cadran</span>
+            <span class="seg-btn-desc">L'aiguille est-elle à gauche ou à droite du cadran ?</span>
+          </button>
+          <button class="seg-btn" data-variant="comparer">
+            <span class="seg-btn-title">Comparer deux heures</span>
+            <span class="seg-btn-desc">Pour quelle heure les aiguilles sont-elles le plus écartées ?</span>
+          </button>
+        </div>
       </div>
 
       <span class="field-label">Niveau de complexité</span>
@@ -409,7 +494,150 @@
   const MODE_LABELS = {
     1: "Orientation gauche / droite",
     2: "Degré de rotation",
-    3: "Comparaison de rotation"
+    3: "Comparaison de rotation",
+    4: "Horloge mentale",
+    5: "Grille mentale",
+    6: "Assemblage de pièces"
+  };
+
+  /* ---------------- Grille mentale (mode 5, d'après Brooks) ----------------
+     La grille reste invisible pendant les consignes. La case de départ est
+     donnée par écrit, puis les déplacements (une case à chaque fois) sont
+     affichés un par un. La grille vide apparaît ensuite : le patient touche
+     la case d'arrivée. Les déplacements ne sortent jamais de la grille et
+     ne reviennent jamais immédiatement en arrière. */
+  const BROOKS_LEVELS = {
+    1: { label:"Grille 3 × 3, 2 déplacements", desc:"Grille 3 × 3, 2 déplacements", size:3, moves:2 },
+    2: { label:"Grille 4 × 4, 3 déplacements", desc:"Grille 4 × 4, 3 déplacements", size:4, moves:3 },
+    3: { label:"Grille 4 × 4, 4 déplacements", desc:"Grille 4 × 4, 4 déplacements", size:4, moves:4 }
+  };
+  const BROOKS_TIMING = { start:2200, move:1500, gap:300 };   // rythme moyen (ms)
+  const BROOKS_DIRS = {
+    haut:{dr:-1,dc:0,word:"en haut"}, bas:{dr:1,dc:0,word:"en bas"},
+    gauche:{dr:0,dc:-1,word:"à gauche"}, droite:{dr:0,dc:1,word:"à droite"}
+  };
+  const BROOKS_OPPOSITE = {haut:"bas", bas:"haut", gauche:"droite", droite:"gauche"};
+  function brooksStarts(size){
+    const last = size-1;
+    const s = [
+      {r:0,c:0,text:"en haut à gauche"}, {r:0,c:last,text:"en haut à droite"},
+      {r:last,c:0,text:"en bas à gauche"}, {r:last,c:last,text:"en bas à droite"}
+    ];
+    if(size===3) s.push({r:1,c:1,text:"au centre"});
+    return s;
+  }
+  function buildBrooksTrial(level){
+    const cfg = BROOKS_LEVELS[level];
+    const start = pick(brooksStarts(cfg.size));
+    let r = start.r, c = start.c, prev = null;
+    const moves = [];
+    for(let k=0;k<cfg.moves;k++){
+      const options = Object.keys(BROOKS_DIRS).filter(d=>{
+        const nr = r + BROOKS_DIRS[d].dr, nc = c + BROOKS_DIRS[d].dc;
+        return nr>=0 && nr<cfg.size && nc>=0 && nc<cfg.size && d !== BROOKS_OPPOSITE[prev];
+      });
+      const d = pick(options);
+      r += BROOKS_DIRS[d].dr; c += BROOKS_DIRS[d].dc; prev = d;
+      moves.push(d);
+    }
+    return { size:cfg.size, start, moves, target: r*cfg.size + c };
+  }
+  function buildBrooksGrid(size, interactive){
+    const g = document.createElement("div");
+    g.className = "brooks-grid";
+    g.style.gridTemplateColumns = `repeat(${size}, auto)`;
+    for(let i=0;i<size*size;i++){
+      const b = document.createElement("button");
+      b.className = "brooks-cell";
+      b.dataset.cell = i;
+      b.setAttribute("aria-label", `Ligne ${Math.floor(i/size)+1}, colonne ${i%size+1}`);
+      if(interactive){
+        b.addEventListener("click", ()=>{ if(awaitingResponse) handleResponse(String(i)); });
+      } else {
+        b.disabled = true; b.tabIndex = -1;
+      }
+      g.appendChild(b);
+    }
+    return g;
+  }
+
+  /* ---------------- Horloge mentale (mode 4) ----------------
+     L'heure est donnée uniquement par écrit : aucun cadran n'est montré.
+     Deux variantes :
+     - « Côté du cadran » : l'aiguille indiquée (petite ou grande) est-elle à
+       gauche ou à droite du cadran ? Les positions trop proches du 12 ou du 6
+       sont exclues.
+     - « Comparer deux heures » : pour laquelle des deux heures les aiguilles
+       sont-elles le plus écartées ? L'écart entre les deux angles règle la
+       difficulté. */
+  const CLOCK_MINUTES = { 1:[0], 2:[0,15,30,45], 3:[0,5,10,15,20,25,30,35,40,45,50,55] };
+  const CLOCK_VARIANTS = {
+    cote: { name:"Côté du cadran", levels:{
+      1:{ label:"Côté du cadran · heures pile", desc:"Heures pile, petite aiguille", hands:["petite"], margin:15 },
+      2:{ label:"Côté du cadran · quarts et demies", desc:"Quarts et demies, petite ou grande aiguille", hands:["petite","grande"], margin:15 },
+      3:{ label:"Côté du cadran · toutes les 5 minutes", desc:"Toutes les 5 minutes, petite ou grande aiguille", hands:["petite","grande"], margin:7.5 } } },
+    comparer: { name:"Comparer deux heures", levels:{
+      1:{ label:"Comparer deux heures · heures pile", desc:"Heures pile, écart net entre les deux", minDiff:60, maxDiff:180 },
+      2:{ label:"Comparer deux heures · quarts et demies", desc:"Quarts et demies, écart moyen", minDiff:30, maxDiff:180 },
+      3:{ label:"Comparer deux heures · toutes les 5 minutes", desc:"Toutes les 5 minutes, écart faible", minDiff:15, maxDiff:45 } } }
+  };
+  function clockAngle(hh, mm){              // écart entre les deux aiguilles, de 0° à 180°
+    const a = Math.abs(30*(hh%12) + 0.5*mm - 6*mm) % 360;
+    return a > 180 ? 360 - a : a;
+  }
+  function handPosition(hh, mm, hand){      // position de l'aiguille depuis le 12, sens horaire
+    return hand === "grande" ? (6*mm) % 360 : (30*(hh%12) + 0.5*mm) % 360;
+  }
+  function formatClock(hh, mm){
+    return mm === 0 ? `${hh} h` : `${hh} h ${String(mm).padStart(2,"0")}`;
+  }
+  function clockTimes(level){
+    const out=[];
+    for(let hh=1; hh<=12; hh++) for(const mm of CLOCK_MINUTES[level]) out.push({hh, mm});
+    return out;
+  }
+  function buildClockTrials(level, variant){
+    const trials=[], cfg=CLOCK_VARIANTS[variant].levels[level];
+    if(variant==="cote"){
+      const pools={ gauche:[], droite:[] };
+      for(const t of clockTimes(level)) for(const hand of cfg.hands){
+        const p=handPosition(t.hh, t.mm, hand);
+        if(Math.min(p, Math.abs(p-180), 360-p) < cfg.margin) continue;
+        pools[p < 180 ? "droite" : "gauche"].push({ ...t, hand, answer: p < 180 ? "droite" : "gauche" });
+      }
+      for(const side of ["gauche","droite"]){
+        let list=[];
+        while(list.length<12) list=list.concat(shuffle(pools[side].slice()));
+        list.slice(0,12).forEach(t=>trials.push({ variant, hand:t.hand, text:formatClock(t.hh,t.mm), answer:t.answer }));
+      }
+    } else {
+      const times=clockTimes(level);
+      const sides=shuffle([].concat(Array(12).fill("gauche"), Array(12).fill("droite")));
+      for(const side of sides){
+        let pair=null;
+        for(let k=0;k<2000 && !pair;k++){
+          const t1=pick(times), t2=pick(times);
+          const a1=clockAngle(t1.hh,t1.mm), a2=clockAngle(t2.hh,t2.mm), d=Math.abs(a1-a2);
+          if(d>=cfg.minDiff && d<=cfg.maxDiff) pair = a1>a2 ? [t1,t2] : [t2,t1];   // [plus écartée, moins écartée]
+        }
+        const [big, small]=pair;
+        const texts = side==="gauche" ? [formatClock(big.hh,big.mm), formatClock(small.hh,small.mm)]
+                                      : [formatClock(small.hh,small.mm), formatClock(big.hh,big.mm)];
+        trials.push({ variant, texts, answer:side });
+      }
+    }
+    return shuffle(trials);
+  }
+  function levelLabel(mode, level, variant){
+    if(mode === 4) return variant ? CLOCK_VARIANTS[variant].levels[level].label : "Aigu ou obtus (ancienne version)";
+    if(mode === 5) return BROOKS_LEVELS[level].label;
+    if(mode === 6) return ASM_LEVELS[level].label;
+    return LEVELS[level].label;
+  }
+  const LEVEL_DESCS = {
+    images: {1:"Lettres, chiffres et dessins", 2:"Objets simples (maison, fleur, vélo)", 3:"Photos d'objets du quotidien"},
+    brooks: {1:BROOKS_LEVELS[1].desc, 2:BROOKS_LEVELS[2].desc, 3:BROOKS_LEVELS[3].desc},
+    asm: {1:"2 pièces, 3 figures", 2:"3 pièces, 3 figures de même surface", 3:"4 pièces, 4 figures dont un miroir"}
   };
 
   /* ---------------- SVG shape library ----------------
@@ -562,6 +790,276 @@
   }
   function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 
+  /* ASM-START */
+  /* ---------------- Assemblage de pièces (mode 6) ----------------
+     Une figure est construite sur une grille (4 × 4 cases au plus), puis découpée
+     en pièces (découpes droites ou en diagonale). Les pièces sont montrées
+     tournées (jamais retournées), puis masquées ; le patient choisit ensuite la
+     figure qu'elles forment. Chaque leurre a la même surface que la bonne figure,
+     et le programme vérifie que les pièces NE peuvent PAS le former. Au niveau 3,
+     un des leurres est la figure en miroir.
+     Une case est découpée en 4 quarts (triangles) : 0 haut, 1 droite, 2 bas, 3 gauche. */
+  const ASM_MAX = 4;
+  const ASM_LEVELS = {
+    1: { label:"2 pièces, 3 figures", desc:"2 pièces, 3 figures", cells:[4,5], chamfers:[0,1], pieces:2, choices:3, mirror:false, showMs:5000 },
+    2: { label:"3 pièces, 3 figures", desc:"3 pièces, 3 figures de même surface", cells:[6,7], chamfers:[1,2], pieces:3, choices:3, mirror:false, showMs:7000 },
+    3: { label:"4 pièces, 4 figures dont un miroir", desc:"4 pièces, 4 figures dont un miroir", cells:[8,9], chamfers:[1,2], pieces:4, choices:4, mirror:true, showMs:9000 }
+  };
+  const ASM_MIN_PIECE = 6;   // en quarts de case : une pièce fait au moins 1,5 case
+  function aKey(r,c,q){ return r+","+c+","+q; }
+  function aParse(k){ const p=k.split(",").map(Number); return {r:p[0],c:p[1],q:p[2]}; }
+  function aNorm(set){
+    let mr=Infinity, mc=Infinity;
+    for(const k of set){ const a=aParse(k); mr=Math.min(mr,a.r); mc=Math.min(mc,a.c); }
+    const out=new Set();
+    for(const k of set){ const a=aParse(k); out.add(aKey(a.r-mr,a.c-mc,a.q)); }
+    return out;
+  }
+  function aRot(set){            // quart de tour dans le sens horaire
+    const out=new Set();
+    for(const k of set){ const a=aParse(k); out.add(aKey(a.c,-a.r-1,(a.q+1)%4)); }
+    return aNorm(out);
+  }
+  function aMirror(set){         // retournement gauche / droite
+    const out=new Set();
+    for(const k of set){ const a=aParse(k); out.add(aKey(a.r,-a.c-1, a.q===1?3 : a.q===3?1 : a.q)); }
+    return aNorm(out);
+  }
+  function aSig(set){ return [...aNorm(set)].sort().join(";"); }
+  function aCanon(set){          // identique à une rotation près
+    let s=aNorm(set), best=null;
+    for(let i=0;i<4;i++){ const k=aSig(s); if(best===null||k<best) best=k; s=aRot(s); }
+    return best;
+  }
+  function aExtent(set){
+    let R=0, C=0;
+    for(const k of set){ const a=aParse(k); R=Math.max(R,a.r+1); C=Math.max(C,a.c+1); }
+    return {R, C};
+  }
+  function aNeighbors(a){        // [même case +1, même case -1, case voisine]
+    const res=[aKey(a.r,a.c,(a.q+1)%4), aKey(a.r,a.c,(a.q+3)%4)];
+    if(a.q===0) res.push(aKey(a.r-1,a.c,2));
+    if(a.q===1) res.push(aKey(a.r,a.c+1,3));
+    if(a.q===2) res.push(aKey(a.r+1,a.c,0));
+    if(a.q===3) res.push(aKey(a.r,a.c-1,1));
+    return res;
+  }
+  function aConnected(set){
+    if(set.size===0) return false;
+    const start=set.values().next().value, seen=new Set([start]), st=[start];
+    while(st.length){
+      const k=st.pop();
+      for(const n of aNeighbors(aParse(k))) if(set.has(n) && !seen.has(n)){ seen.add(n); st.push(n); }
+    }
+    return seen.size===set.size;
+  }
+  function aHasHole(set){        // vrai si la forme entoure une zone vide
+    const n=aNorm(set), e=aExtent(n), seen=new Set(), st=[aKey(-1,-1,0)];
+    const inside=a=>a.r>=-1 && a.r<=e.R && a.c>=-1 && a.c<=e.C;
+    seen.add(st[0]);
+    while(st.length){
+      const k=st.pop();
+      for(const nb of aNeighbors(aParse(k))){
+        const a=aParse(nb);
+        if(inside(a) && !n.has(nb) && !seen.has(nb)){ seen.add(nb); st.push(nb); }
+      }
+    }
+    return seen.size < (e.R+2)*(e.C+2)*4 - n.size;
+  }
+  function asmTarget(cfg){
+    for(let t=0;t<200;t++){
+      const n=pick(cfg.cells), cells=new Set(["0,0"]);
+      let guard=0;
+      while(cells.size<n && guard++<500){
+        const rc=pick([...cells]).split(",").map(Number), d=pick([[1,0],[-1,0],[0,1],[0,-1]]);
+        const key=(rc[0]+d[0])+","+(rc[1]+d[1]);
+        const tmp=[...cells, key].map(s=>s.split(",").map(Number));
+        const rs=tmp.map(x=>x[0]), cs=tmp.map(x=>x[1]);
+        if(Math.max(...rs)-Math.min(...rs)<ASM_MAX && Math.max(...cs)-Math.min(...cs)<ASM_MAX) cells.add(key);
+      }
+      if(cells.size<n) continue;
+      let atoms=new Set();
+      for(const s of cells){ const [r,c]=s.split(",").map(Number); for(let q=0;q<4;q++) atoms.add(aKey(r,c,q)); }
+      const nCh=pick(cfg.chamfers); let done=0;
+      for(const s of shuffle([...cells])){         // coins coupés en biais
+        if(done>=nCh) break;
+        const [r,c]=s.split(",").map(Number);
+        const empty=[!cells.has((r-1)+","+c), !cells.has(r+","+(c+1)), !cells.has((r+1)+","+c), !cells.has(r+","+(c-1))];
+        const opts=[0,1,2,3].filter(q=>empty[q] && empty[(q+1)%4]);
+        if(!opts.length) continue;
+        const q=pick(opts), tmp=new Set(atoms);
+        tmp.delete(aKey(r,c,q)); tmp.delete(aKey(r,c,(q+1)%4));
+        if(aConnected(tmp)){ atoms=tmp; done++; }
+      }
+      if(done<nCh || aHasHole(atoms)) continue;
+      return aNorm(atoms);
+    }
+    return null;
+  }
+  function asmPartition(target, k){
+    for(let t=0;t<200;t++){
+      const cellsQ={};
+      for(const key of target){ const a=aParse(key), ck=a.r+","+a.c; (cellsQ[ck]=cellsQ[ck]||[]).push(a.q); }
+      const units=[], unitOf={};
+      for(const ck in cellsQ){
+        const [r,c]=ck.split(",").map(Number), qs=cellsQ[ck];
+        const groups = qs.length===4 ? (Math.random()<0.5 ? [[0,1],[2,3]] : [[0,3],[1,2]]) : [qs];
+        const ids=[];
+        for(const g of groups){
+          const id=units.length;
+          units.push({ atoms:g.map(q=>aKey(r,c,q)) });
+          g.forEach(q=>{ unitOf[aKey(r,c,q)]=id; });
+          ids.push(id);
+        }
+        if(ids.length===2){ units[ids[0]].sib=ids[1]; units[ids[1]].sib=ids[0]; }
+      }
+      const adj=units.map((u,i)=>{
+        const s=new Set();
+        for(const key of u.atoms) for(const n of aNeighbors(aParse(key))) if(unitOf[n]!==undefined && unitOf[n]!==i) s.add(unitOf[n]);
+        return [...s];
+      });
+      const owner=new Array(units.length).fill(-1), size=new Array(k).fill(0);
+      shuffle([...units.keys()]).slice(0,k).forEach((s,i)=>{ owner[s]=i; size[i]=units[s].atoms.length; });
+      let guard=0;
+      while(owner.includes(-1) && guard++<2000){
+        const order=[...Array(k).keys()].sort((a,b)=>size[a]-size[b]);
+        let grown=false;
+        for(const p of order){
+          const mine=owner.map((o,i)=>o===p?i:-1).filter(i=>i>=0);
+          const sibs=mine.map(i=>units[i].sib).filter(s=>s!==undefined && owner[s]===-1);
+          const cand=(sibs.length && Math.random()<0.75) ? sibs : [...new Set(mine.flatMap(i=>adj[i]))].filter(j=>owner[j]===-1);
+          if(!cand.length) continue;
+          const j=pick(cand); owner[j]=p; size[p]+=units[j].atoms.length; grown=true; break;
+        }
+        if(!grown) break;
+      }
+      if(owner.includes(-1)) continue;
+      if(Math.min(...size)<ASM_MIN_PIECE || Math.max(...size)>target.size*0.6) continue;
+      const pieces=[...Array(k).keys()].map(p=>{
+        const s=new Set(); owner.forEach((o,i)=>{ if(o===p) units[i].atoms.forEach(x=>s.add(x)); }); return s;
+      });
+      if(!pieces.every(aConnected) || pieces.some(aHasHole)) continue;
+      return pieces;
+    }
+    return null;
+  }
+  function asmTiles(shape, pieces){   // les pièces (tournées, jamais retournées) forment-elles exactement cette figure ?
+    shape=aNorm(shape);
+    if(pieces.reduce((s,p)=>s+p.size,0)!==shape.size) return false;
+    const variants=pieces.map(p=>{
+      const vs=[], seen=new Set(); let s=aNorm(p);
+      for(let i=0;i<4;i++){ const sig=aSig(s); if(!seen.has(sig)){ seen.add(sig); vs.push([...s].map(aParse)); } s=aRot(s); }
+      return vs;
+    });
+    const used=new Array(pieces.length).fill(false);
+    function solve(rem){
+      if(rem.size===0) return true;
+      const first=[...rem].map(aParse).sort((a,b)=>a.r-b.r||a.c-b.c||a.q-b.q)[0];
+      for(let i=0;i<pieces.length;i++){
+        if(used[i]) continue;
+        for(const v of variants[i]) for(const anchor of v){
+          if(anchor.q!==first.q) continue;
+          const dr=first.r-anchor.r, dc=first.c-anchor.c;
+          const placed=v.map(a=>aKey(a.r+dr,a.c+dc,a.q));
+          if(placed.every(x=>rem.has(x))){
+            used[i]=true;
+            const nr=new Set(rem); placed.forEach(x=>nr.delete(x));
+            if(solve(nr)) return true;
+            used[i]=false;
+          }
+        }
+      }
+      return false;
+    }
+    return solve(shape);
+  }
+  function asmDistractor(base){        // déplace une case ou une demi-case : même surface, autre forme
+    for(let t=0;t<120;t++){
+      const s=new Set(base), cells={};
+      for(const k of s){ const a=aParse(k), ck=a.r+","+a.c; (cells[ck]=cells[ck]||[]).push(a.q); }
+      const ck=pick(Object.keys(cells)), [r,c]=ck.split(",").map(Number), qs=cells[ck];
+      let removed;
+      if(qs.length===4) removed = Math.random()<0.5 ? [0,1,2,3] : (q=>[q,(q+1)%4])(pick([0,1,2,3]));
+      else removed=qs.slice();
+      removed.forEach(q=>s.delete(aKey(r,c,q)));
+      if(!s.size || !aConnected(s)) continue;
+      const border=[];
+      for(const k of s) for(const n of aNeighbors(aParse(k))) if(!s.has(n)) border.push(aParse(n));
+      if(!border.length) continue;
+      const a=pick(border);
+      let add;
+      if(removed.length===4){
+        if([0,1,2,3].some(q=>s.has(aKey(a.r,a.c,q)))) continue;
+        add=[0,1,2,3].map(q=>aKey(a.r,a.c,q));
+      } else {
+        const q0 = Math.random()<0.5 ? a.q : (a.q+3)%4;
+        add=[aKey(a.r,a.c,q0), aKey(a.r,a.c,(q0+1)%4)];
+      }
+      if(add.length!==removed.length || add.some(x=>s.has(x))) continue;
+      add.forEach(x=>s.add(x));
+      if(!aConnected(s) || aHasHole(s)) continue;
+      const n=aNorm(s), e=aExtent(n);
+      if(e.R>ASM_MAX || e.C>ASM_MAX) continue;
+      return n;
+    }
+    return null;
+  }
+  function buildAsmTrial(level){
+    const cfg=ASM_LEVELS[level];
+    for(let t=0;t<80;t++){
+      const target=asmTarget(cfg); if(!target) continue;
+      if(cfg.mirror && aCanon(aMirror(target))===aCanon(target)) continue;
+      const pieces=asmPartition(target, cfg.pieces); if(!pieces) continue;
+      if(!asmTiles(target, pieces)) continue;
+      const figs=[target], canons=new Set([aCanon(target)]);
+      if(cfg.mirror){
+        const m=aMirror(target);
+        if(asmTiles(m, pieces)) continue;
+        figs.push(m); canons.add(aCanon(m));
+      }
+      let tries=0;
+      while(figs.length<cfg.choices && tries++<100){
+        const base=(cfg.mirror && Math.random()<0.5) ? figs[1] : target;
+        const d=asmDistractor(base); if(!d) continue;
+        const cd=aCanon(d); if(canons.has(cd)) continue;
+        if(asmTiles(d, pieces)) continue;
+        figs.push(d); canons.add(cd);
+      }
+      if(figs.length<cfg.choices) continue;
+      const order=shuffle([...figs.keys()]);
+      const choices=order.map(i=>{ let s=figs[i]; const n=Math.floor(Math.random()*4); for(let j=0;j<n;j++) s=aRot(s); return [...s]; });
+      return {
+        pieces: shuffle(pieces.map(p=>[...aNorm(p)])),
+        pieceAngles: pieces.map(()=>pick([30,60,90,120,150,180,210,240,270,300,330])),
+        choices, answer: order.indexOf(0)
+      };
+    }
+    return null;
+  }
+  function asmQuarterPts(a){
+    const r=a.r, c=a.c, cx=c+0.5, cy=r+0.5;
+    const TL=[c,r], TR=[c+1,r], BR=[c+1,r+1], BL=[c,r+1];
+    return [[TL,TR],[TR,BR],[BR,BL],[BL,TL]][a.q].concat([[cx,cy]]);
+  }
+  function asmSVG(atoms, angle){
+    const set=new Set(atoms); let fill="", edges="";
+    for(const k of set){
+      const a=aParse(k), p=asmQuarterPts(a), nb=aNeighbors(a);
+      fill+=`M${p[0][0]},${p[0][1]}L${p[1][0]},${p[1][1]}L${p[2][0]},${p[2][1]}Z`;
+      if(!set.has(nb[2])) edges+=`M${p[0][0]},${p[0][1]}L${p[1][0]},${p[1][1]}`;   // bord extérieur
+      if(!set.has(nb[0])) edges+=`M${p[1][0]},${p[1][1]}L${p[2][0]},${p[2][1]}`;   // demi-diagonale
+      if(!set.has(nb[1])) edges+=`M${p[0][0]},${p[0][1]}L${p[2][0]},${p[2][1]}`;
+    }
+    const e=aExtent(set), M=ASM_MAX;
+    const svg=document.createElementNS(SVGNS,"svg");
+    svg.setAttribute("viewBox", `-0.5 -0.5 ${M+1} ${M+1}`);
+    svg.setAttribute("class","asm-svg");
+    svg.innerHTML=`<g transform="translate(${M/2},${M/2}) rotate(${angle}) translate(${-e.C/2},${-e.R/2})"><path class="asm-fill" d="${fill}"/><path class="asm-edge" d="${edges}"/></g>`;
+    return svg;
+  }
+  /* ASM-END */
+
+
   function buildStimulusEl(level, item, angle, mirrored){
     const svg = document.createElementNS(SVGNS,"svg");
     svg.setAttribute("viewBox","0 0 200 200");
@@ -620,13 +1118,20 @@
   /* ---------------- Menu ---------------- */
   let selectedMode = 1;
   let selectedLevel = 1;
+  let selectedVariant = "cote";
 
   function refreshMenuSelection(){
     document.querySelectorAll("#mode-select .seg-btn").forEach(b=>{
       b.classList.toggle("active", Number(b.dataset.mode)===selectedMode);
     });
+    document.getElementById("variant-block").hidden = selectedMode!==4;
+    document.querySelectorAll("#variant-select .seg-btn").forEach(b=>{
+      b.classList.toggle("active", b.dataset.variant===selectedVariant);
+    });
     document.querySelectorAll("#level-select .seg-btn").forEach(b=>{
       b.classList.toggle("active", Number(b.dataset.level)===selectedLevel);
+      const descs = selectedMode===4 ? {1:CLOCK_VARIANTS[selectedVariant].levels[1].desc, 2:CLOCK_VARIANTS[selectedVariant].levels[2].desc, 3:CLOCK_VARIANTS[selectedVariant].levels[3].desc} : selectedMode===5 ? LEVEL_DESCS.brooks : selectedMode===6 ? LEVEL_DESCS.asm : LEVEL_DESCS.images;
+      b.querySelector(".seg-btn-desc").textContent = descs[Number(b.dataset.level)];
     });
     updatePreview();
   }
@@ -634,22 +1139,44 @@
   function updatePreview(){
     const box = document.getElementById("preview-box");
     box.innerHTML = "";
-    const item = LEVELS[selectedLevel].items[0];
-    box.appendChild(buildStimulusEl(selectedLevel, item, 0, false));
+    if(selectedMode===6){
+      const ex = buildAsmTrial(selectedLevel);
+      if(ex) box.appendChild(asmSVG(ex.choices[ex.answer], 0));
+    } else if(selectedMode===5){
+      box.appendChild(buildBrooksGrid(BROOKS_LEVELS[selectedLevel].size, false));
+    } else if(selectedMode===4){
+      box.innerHTML = selectedVariant==="cote"
+        ? `<div class="clock-time">${selectedLevel===1 ? "4 h" : selectedLevel===2 ? "7 h 30" : "3 h 20"}</div>`
+        : `<div class="clock-time clock-mini2">${selectedLevel===1 ? "2 h<br>5 h" : selectedLevel===2 ? "4 h 15<br>9 h 30" : "2 h 10<br>4 h 50"}</div>`;
+    } else {
+      const item = LEVELS[selectedLevel].items[0];
+      box.appendChild(buildStimulusEl(selectedLevel, item, 0, false));
+    }
 
     const descByMode = {
             1: "Indiquez si l'image a pivoté vers la <strong>gauche</strong> (sens antihoraire) ou vers la <strong>droite</strong> (sens horaire).",
       2: "Estimez l'angle de rotation de l'image parmi 0°, 30°, 60°, 90°, 120°, 150° ou 180°.",
-      3: "Deux objets <strong>différents</strong> sont montrés l'un après l'autre : indiquez s'ils ont le <strong>même</strong> degré de rotation."
+      3: "Deux objets <strong>différents</strong> sont montrés l'un après l'autre : indiquez s'ils ont le <strong>même</strong> degré de rotation.",
+      6: "Des pièces s'affichent, tournées, puis disparaissent. Assemblez-les <strong>de tête</strong>, sans les retourner, puis choisissez la <strong>figure</strong> qu'elles forment.",
+      5: "La grille reste invisible : la case de départ, puis chaque déplacement d'<strong>une case</strong>, s'affichent par écrit, un par un. Touchez ensuite la case d'<strong>arrivée</strong> dans la grille vide.",
+      4: selectedVariant==="cote"
+        ? "Une heure est écrite à l'écran, avec l'aiguille à regarder. Imaginez le cadran et indiquez si cette aiguille est à <strong>gauche</strong> ou à <strong>droite</strong> du cadran."
+        : "Deux heures sont écrites à l'écran. Imaginez les deux cadrans et indiquez pour quelle heure les aiguilles sont le <strong>plus écartées</strong>."
     };
     document.getElementById("preview-text").innerHTML =
-      `<strong>${LEVELS[selectedLevel].label}</strong>${descByMode[selectedMode]}`;
+      `<span class="pv-title">${levelLabel(selectedMode, selectedLevel, selectedVariant)}</span>${descByMode[selectedMode]}`;
   }
 
   document.getElementById("mode-select").addEventListener("click", e=>{
     const btn = e.target.closest(".seg-btn");
     if(!btn) return;
     selectedMode = Number(btn.dataset.mode);
+    refreshMenuSelection();
+  });
+  document.getElementById("variant-select").addEventListener("click", e=>{
+    const btn = e.target.closest(".seg-btn");
+    if(!btn) return;
+    selectedVariant = btn.dataset.variant;
     refreshMenuSelection();
   });
   document.getElementById("level-select").addEventListener("click", e=>{
@@ -659,13 +1186,13 @@
     refreshMenuSelection();
   });
   document.getElementById("start-btn").addEventListener("click", ()=>{
-    startBlock(selectedMode, selectedLevel);
+    startBlock(selectedMode, selectedLevel, selectedVariant);
   });
   document.getElementById("history-btn").addEventListener("click", openHistory);
   document.getElementById("menu-from-results-btn").addEventListener("click", ()=>showScreen("menu"));
   document.getElementById("menu-from-history-btn").addEventListener("click", ()=>showScreen("menu"));
   document.getElementById("restart-btn").addEventListener("click", ()=>{
-    startBlock(state.mode, state.level);
+    startBlock(state.mode, state.level, state.variant);
   });
   document.getElementById("quit-btn").addEventListener("click", ()=>{
     if(confirm("Quitter ce bloc en cours ? La progression de ce bloc ne sera pas enregistrée.")){
@@ -678,7 +1205,7 @@
   refreshMenuSelection();
 
   /* ---------------- Trial construction ---------------- */
-  function buildTrials(mode, level){
+  function buildTrials(mode, level, variant){
     const items = LEVELS[level].items;
     let trials = [];
     if(mode===1){
@@ -718,15 +1245,22 @@
         trials.push({ item1, item2, mirrored1, mirrored2, angle1, angle2, same });
       }
       shuffle(trials);
+    } else if(mode===5){
+      for(let i=0;i<24;i++) trials.push(buildBrooksTrial(level));
+    } else if(mode===6){
+      while(trials.length<24){ const tr=buildAsmTrial(level); if(tr) trials.push(tr); }
+    } else if(mode===4){
+      trials = buildClockTrials(level, variant);
     }
     return trials;
   }
 
   /* ---------------- Running a block ---------------- */
-  function startBlock(mode, level){
+  function startBlock(mode, level, variant){
+    variant = mode===4 ? (variant || "cote") : null;
     state = {
-      mode, level,
-      trials: buildTrials(mode, level),
+      mode, level, variant,
+      trials: buildTrials(mode, level, variant),
       index: 0,
       responses: [],
       trialStartTime: 0
@@ -755,6 +1289,17 @@
         <button class="response-btn" data-val="meme">Identique<span class="key-hint">flèche gauche</span></button>
         <button class="response-btn" data-val="different">Différent<span class="key-hint">flèche droite</span></button>`;
       hint.textContent = "Les deux objets ont-ils le même degré de rotation ?";
+    } else if(mode===4){
+      bar.innerHTML = `
+        <button class="response-btn" data-val="gauche">${state.variant==="cote" ? "◀ Gauche" : "◀ Heure de gauche"}<span class="key-hint">flèche gauche</span></button>
+        <button class="response-btn" data-val="droite">${state.variant==="cote" ? "Droite ▶" : "Heure de droite ▶"}<span class="key-hint">flèche droite</span></button>`;
+      hint.textContent = state.variant==="cote"
+        ? "Imaginez le cadran : l'aiguille indiquée est-elle à gauche ou à droite du cadran ?"
+        : "Imaginez les deux cadrans : pour quelle heure les aiguilles sont-elles le plus écartées ?";
+    } else if(mode===5){
+      hint.textContent = "Suivez les déplacements de tête (une case à chaque fois), puis touchez la case d'arrivée.";
+    } else if(mode===6){
+      hint.textContent = "Retenez les pièces et assemblez-les de tête, sans les retourner, puis choisissez la figure qu'elles forment (touches A à D).";
     }
     bar.querySelectorAll(".response-btn").forEach(btn=>{
       btn.addEventListener("click", ()=>{
@@ -772,6 +1317,12 @@
     } else if(state.mode===2){
       const idx = Number(e.key)-1;
       if(idx>=0 && idx<ANGLES.length) handleResponse(String(ANGLES[idx]));
+    } else if(state.mode===6){
+      const idx="abcd".indexOf(String(e.key).toLowerCase());
+      if(idx>=0 && idx<state.trials[state.index].choices.length) handleResponse(String(idx));
+    } else if(state.mode===4){
+      if(e.key==="ArrowLeft") handleResponse("gauche");
+      else if(e.key==="ArrowRight") handleResponse("droite");
     }
   });
 
@@ -805,6 +1356,60 @@
             setResponseButtonsEnabled(true);
           });
         });
+      } else if(state.mode===6){
+        const cfg = ASM_LEVELS[state.level];
+        field.innerHTML = `<div class="asm-wrap"><div class="asm-caption">Assemblez ces pièces de tête</div><div class="asm-row"></div></div>`;
+        const row = field.querySelector(".asm-row");
+        trial.pieces.forEach((p,i)=>row.appendChild(asmSVG(p, trial.pieceAngles[i])));
+        after(cfg.showMs, ()=>{
+          field.innerHTML = "";
+          after(400, ()=>{
+            field.innerHTML = `<div class="asm-wrap"><div class="asm-caption">Quelle figure les pièces forment-elles ?</div><div class="asm-row"></div></div>`;
+            const row2 = field.querySelector(".asm-row");
+            trial.choices.forEach((ch,i)=>{
+              const b = document.createElement("button");
+              b.className = "asm-choice"; b.dataset.choice = i;
+              b.setAttribute("aria-label", "Figure " + "ABCD"[i]);
+              b.innerHTML = `<span class="asm-letter">${"ABCD"[i]}</span>`;
+              b.appendChild(asmSVG(ch, 0));
+              b.addEventListener("click", ()=>{ if(awaitingResponse) handleResponse(String(i)); });
+              row2.appendChild(b);
+            });
+            state.trialStartTime = performance.now();
+            setResponseButtonsEnabled(true);
+          });
+        });
+      } else if(state.mode===5){
+        const T = BROOKS_TIMING, n = trial.moves.length;
+        field.innerHTML = `<div class="brooks-step"><div class="brooks-count">Case de départ</div><div class="brooks-start"></div></div>`;
+        field.querySelector(".brooks-start").textContent = trial.start.text;
+        const showMove = k => {
+          field.innerHTML = "";
+          after(T.gap, ()=>{
+            if(k < n){
+              field.innerHTML = `<div class="brooks-step"><div class="brooks-count">Déplacement ${k+1} / ${n}</div><div class="brooks-word"></div></div>`;
+              field.querySelector(".brooks-word").textContent = BROOKS_DIRS[trial.moves[k]].word;
+              after(T.move, ()=>showMove(k+1));
+            } else {
+              field.appendChild(buildBrooksGrid(trial.size, true));
+              state.trialStartTime = performance.now();
+              setResponseButtonsEnabled(true);
+            }
+          });
+        };
+        after(T.start, ()=>showMove(0));
+      } else if(state.mode===4){
+        if(trial.variant==="cote"){
+          field.innerHTML = `<div class="clock-q"><div class="clock-hand"></div><div class="clock-time"></div></div>`;
+          field.querySelector(".clock-hand").textContent = trial.hand==="petite" ? "Petite aiguille" : "Grande aiguille";
+          field.querySelector(".clock-time").textContent = trial.text;
+        } else {
+          field.innerHTML = `<div class="clock-pair"><div class="clock-time"></div><div class="clock-sep">ou</div><div class="clock-time"></div></div>`;
+          const tt = field.querySelectorAll(".clock-time");
+          tt[0].textContent = trial.texts[0]; tt[1].textContent = trial.texts[1];
+        }
+        state.trialStartTime = performance.now();
+        setResponseButtonsEnabled(true);
       }
     });
   }
@@ -830,13 +1435,30 @@
     } else if(state.mode===3){
       correctAnswer = trial.same ? "meme" : "different";
       correct = value === correctAnswer;
+    } else if(state.mode===4){
+      correctAnswer = trial.answer;
+      correct = value === correctAnswer;
+    } else if(state.mode===5){
+      correctAnswer = String(trial.target);
+      correct = value === correctAnswer;
+      const cells = document.querySelectorAll("#stimulus-field .brooks-cell");
+      cells.forEach(b=>{ b.disabled = true; });
+      if(cells[Number(value)]) cells[Number(value)].classList.add(correct ? "picked-ok" : "picked-bad");
+      if(!correct && cells[trial.target]) cells[trial.target].classList.add("target");
+    } else if(state.mode===6){
+      correctAnswer = String(trial.answer);
+      correct = value === correctAnswer;
+      const opts = document.querySelectorAll("#stimulus-field .asm-choice");
+      opts.forEach(b=>{ b.disabled = true; });
+      if(opts[Number(value)]) opts[Number(value)].classList.add(correct ? "picked-ok" : "picked-bad");
+      if(!correct && opts[trial.answer]) opts[trial.answer].classList.add("target");
     }
     state.responses.push({ ...trial, response:value, correctAnswer, correct, rt });
 
     const field = document.getElementById("stimulus-field");
     field.classList.add(correct ? "flash-correct" : "flash-incorrect");
 
-    after(500, ()=>{
+    after((state.mode===5 || state.mode===6) && !correct ? 1100 : 500, ()=>{
       state.index += 1;
       runTrial();
     });
@@ -850,7 +1472,7 @@
     const meanRT = Math.round(responses.reduce((s,r)=>s+r.rt,0)/responses.length);
 
     document.getElementById("results-config").textContent =
-      `${MODE_LABELS[state.mode]} · ${LEVELS[state.level].label}`;
+      `${MODE_LABELS[state.mode]} · ${levelLabel(state.mode, state.level, state.variant)}`;
     document.getElementById("res-accuracy").innerHTML = `${accuracy}<span class="stat-unit">%</span>`;
     document.getElementById("res-rt").innerHTML = `${meanRT}<span class="stat-unit">ms</span>`;
 
@@ -858,6 +1480,7 @@
       timestamp: Date.now(),
       mode: state.mode,
       level: state.level,
+      variant: state.variant,
       accuracy,
       meanRT,
       trials: responses
@@ -893,7 +1516,7 @@
         return `<tr>
           <td class="mono">${dateStr}</td>
           <td>${MODE_LABELS[s.mode]}</td>
-          <td>${LEVELS[s.level].label}</td>
+          <td>${levelLabel(s.mode, s.level, s.variant)}</td>
           <td class="mono">${s.accuracy}%</td>
           <td class="mono">${s.meanRT}ms</td>
         </tr>`;
